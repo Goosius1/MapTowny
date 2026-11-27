@@ -49,8 +49,10 @@ public class TownRenderEntry {
     private final String townName;
     private final boolean capital;
 
-    private final Color nationColor;
-    private final Color townColor;
+    private final Color nationFillColor;
+    private final Color nationStrokeColor;
+    private final Color townFillColor;
+    private final Color townStrokeColor;
 
     private final String clickText;
     private final String hoverText;
@@ -62,7 +64,8 @@ public class TownRenderEntry {
     private final Map<String, List<Point2D>> outpostSpawns;
 
     public TownRenderEntry(Town town, boolean findOutposts,
-                           Color nationColor, Color townColor,
+                           Color nationFillColor, Color nationStrokeColor,
+                           Color townFillColor, Color townStrokeColor,
                            String clickText, String hoverText) {
         this.townUUID = town.getUUID();
         this.townName = town.getName();
@@ -71,8 +74,10 @@ public class TownRenderEntry {
         this.clickText = clickText;
         this.hoverText = hoverText;
 
-        this.nationColor = nationColor;
-        this.townColor = townColor;
+        this.nationFillColor = nationFillColor;
+        this.nationStrokeColor = nationStrokeColor;
+        this.townFillColor = townFillColor;
+        this.townStrokeColor = townStrokeColor;
 
         this.homeBlockWorld = town.getHomeblockWorld().getName();
         this.homeBlockPoint = getHomeblockPoint(town).orElse(null);
@@ -97,13 +102,23 @@ public class TownRenderEntry {
     }
 
     @NotNull
-    public Optional<Color> getNationColor() {
-        return Optional.ofNullable(nationColor);
+    public Optional<Color> getNationFillColor() {
+        return Optional.ofNullable(nationFillColor);
     }
 
     @NotNull
-    public Optional<Color> getTownColor() {
-        return Optional.ofNullable(townColor);
+    public Optional<Color> getNationStrokeColor() {
+        return Optional.ofNullable(nationStrokeColor);
+    }
+
+    @NotNull
+    public Optional<Color> getTownFillColor() {
+        return Optional.ofNullable(townFillColor);
+    }
+
+    @NotNull
+    public Optional<Color> getTownStrokeColor() {
+        return Optional.ofNullable(townStrokeColor);
     }
 
     @NotNull

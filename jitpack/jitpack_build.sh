@@ -26,9 +26,9 @@ M2_HOME="$HOME_PATH/.m2"
 
 # Create .m2 folder if it doesn't exist
 mkdir -p "$M2_HOME"
-JDK_8_HOME="$(cat "$M2_HOME/jdk_8_path")"
+JDK_17_HOME="$(cat "$M2_HOME/jdk_17_path")"
 # Copy toolchain file to m2 directory
 cp ./jitpack/jitpack_toolchain.xml "$M2_HOME/toolchains.xml"
-# Replace JDK 8 prefix with actual jdk8 home
-sed -i "s+{JAVA_8_SDK}+$JDK_8_HOME+" "$M2_HOME/toolchains.xml"
+# Replace JDK 17 prefix with actual jdk17 home
+sed -i "s+{JAVA_17_SDK}+$JDK_17_HOME+" "$M2_HOME/toolchains.xml"
 

@@ -24,11 +24,11 @@
     <toolchain>
         <type>jdk</type>
         <provides>
-            <version>1.8</version>
+            <version>17</version>
             <vendor>openjdk</vendor>
         </provides>
         <configuration>
-            <jdkHome>{JAVA_8_SDK}</jdkHome>
+            <jdkHome>{JAVA_17_SDK}</jdkHome>
         </configuration>
     </toolchain>
 </toolchains>

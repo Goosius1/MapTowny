@@ -22,13 +22,13 @@
 
 # Keep it relatively simple and only build the API on Jitpack.
 before_install:
-  - sdk install java 8.0.302-open
-  - sdk use java 8.0.302-open
-  # Create .m2 folder to use to store jdk 8 path
+  - sdk install java 17.0.2-open
+  - sdk use java 17.0.2-open
+  # Create .m2 folder to use to store jdk 17 path
   - mkdir -p ~/.m2
   # We have to store the path because SDKMAN
   # cannot be accessed in subshells.
-  - sdk home java 8.0.302-open > ~/.m2/jdk_8_path
+  - sdk home java 17.0.2-open > ~/.m2/jdk_17_path
   - sh ./jitpack/jitpack_build.sh
 install:
   # Only compile the maptowny-api module

@@ -5,7 +5,7 @@ A Towny add-on Spigot plugin that enables towns to show up on a web-map.
 
 ## Dependencies
 This plugin requires Towny to be installed on your server.
-- [Towny](https://github.com/TownyAdvanced/Towny) 0.97.1 (or later)
+- [Towny](https://github.com/TownyAdvanced/Towny) 0.103.2.17 (or later)
 
 The plugin also requires one of the following web-map plugins to be installed on your server:
 - [Pl3xMap](https://github.com/pl3xgaming/Pl3xMap) v1 (use this [fork](https://github.com/NeumimTo/Pl3xMap) for 1.18+), v2 (alpha 1.19.2-319 or later), or v3 (beta 1.20.1-446).
@@ -30,7 +30,7 @@ The plugin should be ready for use out of the box. The one thing that may need t
 See [this wiki page](https://github.com/TownyAdvanced/MapTowny/wiki/MapTowny-API) for more info.
 
 ## Building
-This plugin is a standard maven project that utilizes the [maven toolchains plugin](https://maven.apache.org/plugins/maven-toolchains-plugin/) in order to build against multiple JDK versions. In order to use the maven toolchains plugin, you must have a `toolchains.xml` file in your `.m2` folder properly configured with at least JDK versions 1.8 and 16. See [this guide](https://maven.apache.org/guides/mini/guide-using-toolchains.html#using-toolchains-in-your-project) for more info on setting up a `toolchains.xml` file. 
+This plugin is a standard maven project that utilizes the [maven toolchains plugin](https://maven.apache.org/plugins/maven-toolchains-plugin/) in order to build against multiple JDK versions. In order to use the maven toolchains plugin, you must have a `toolchains.xml` file in your `.m2` folder properly configured with JDK versions 11, 16, and 17. See [this guide](https://maven.apache.org/guides/mini/guide-using-toolchains.html#using-toolchains-in-your-project) for more info on setting up a `toolchains.xml` file. 
 
 Once that is setup, the project can be compiled with the command `mvn clean package` or `mvn clean install` ran in the project directory.
 

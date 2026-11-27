@@ -119,7 +119,7 @@ public class MapConfig {
         @Node("stroke-opacity")
         private double strokeOpacity = 1.0;
 
-        @Comment("Use specified nation color as the stroke color instead?")
+        @Comment("Use specified nation border color as the stroke color instead?")
         @Node("use-nation-color-stroke")
         private boolean useNationColorStroke = false;
 
@@ -129,7 +129,7 @@ public class MapConfig {
         private boolean useTownColorFill = false;
 
         @Node("use-town-color-stroke")
-        @Comment({"Use specified town color as the stroke color instead?",
+        @Comment({"Use specified town border color as the stroke color instead?",
                 "This option will take priority over the 'use-nation-color-stroke' option if it is enabled."})
         private boolean useTownColorStroke = false;
 

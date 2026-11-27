@@ -165,14 +165,19 @@ public class TownyLayerManager implements LayerManager {
         // Get all objects that must be fetched synchronously
         // This includes anything that uses the Towny or Bukkit API.
 
-        Color nationColor = getNationColor(town).orElse(null);
-        Color townColor = getTownColor(town).orElse(null);
+        Color nationFillColor = getNationFillColor(town).orElse(null);
+        Color nationStrokeColor = getNationStrokeColor(town).orElse(null);
+        Color townFillColor = getTownFillColor(town).orElse(null);
+        Color townStrokeColor = getTownStrokeColor(town).orElse(null);
 
         Logger logger = plugin.getLogger();
         String clickText = townInfoManager.getClickTooltip(town, logger);
         String hoverText = townInfoManager.getHoverTooltip(town, logger);
 
-        return new TownRenderEntry(town, usingOutposts, nationColor, townColor, clickText, hoverText);
+        return new TownRenderEntry(town, usingOutposts,
+                                   nationFillColor, nationStrokeColor,
+                                   townFillColor, townStrokeColor,
+                                   clickText, hoverText);
     }
 
     // Thread-Safe
@@ -195,8 +200,10 @@ public class TownyLayerManager implements LayerManager {
         final String townIconKey = TOWN_ICON_KEY_PREFIX + tre.getTownUUID();
 
         String homeBlockWorld = tre.getHomeBlockWorld();
-        Optional<Color> nationColor = tre.getNationColor();
-        Optional<Color> townColor = tre.getTownColor();
+        Optional<Color> nationFillColor = tre.getNationFillColor();
+        Optional<Color> nationStrokeColor = tre.getNationStrokeColor();
+        Optional<Color> townFillColor = tre.getTownFillColor();
+        Optional<Color> townStrokeColor = tre.getTownStrokeColor();
 
         String clickTooltip = tre.getClickText();
         String hoverTooltip = tre.getHoverText();
@@ -250,26 +257,15 @@ public class TownyLayerManager implements LayerManager {
                         .clickTooltip(clickTooltip)
                         .hoverTooltip(hoverTooltip);
 
-                // Use nation color if present
-                if (nationColor.isPresent()) {
-                    if (config.useNationFillColor())
-                        optionsBuilder.fillColor(nationColor.get());
+                // Use nation colors if present.
+                // Colors are only fetched if their respective config option is enabled.
+                nationFillColor.ifPresent(optionsBuilder::fillColor);
+                nationStrokeColor.ifPresent(optionsBuilder::strokeColor);
 
-                    if (config.useNationStrokeColor())
-                        optionsBuilder.strokeColor(nationColor.get());
-                }
-
-                // Use town color if present.
+                // Use town colors if present.
                 // Town color options will override nation colors
-                if (townColor.isPresent()) {
-                    if (config.useTownFillColor()) {
-                        optionsBuilder.fillColor(townColor.get());
-                    }
-
-                    if (config.useTownStrokeColor()) {
-                        optionsBuilder.strokeColor(townColor.get());
-                    }
-                }
+                townFillColor.ifPresent(optionsBuilder::fillColor);
+                townStrokeColor.ifPresent(optionsBuilder::strokeColor);
 
                 final String homeBlockIconKey = tre.isCapital() ? CAPITAL_ICON : TOWN_ICON;
 
@@ -373,11 +369,11 @@ public class TownyLayerManager implements LayerManager {
         return Optional.empty();
     }
 
-    // Gets the nation color from a town if:
-    // config set to use nation colors and town has a valid nation color.
+    // Gets the nation fill color from a town if:
+    // config set to use nation colors for the fill and town has a valid nation map color.
     @NotNull
-    private Optional<Color> getNationColor(Town town) {
-        if (plugin.config().useNationFillColor() || plugin.config().useNationStrokeColor()) {
+    private Optional<Color> getNationFillColor(Town town) {
+        if (plugin.config().useNationFillColor()) {
             String hex = town.getNationMapColorHexCode();
             return hex == null ? Optional.empty() : convertTownHexCodeToColor(hex, town);
         }
@@ -385,12 +381,36 @@ public class TownyLayerManager implements LayerManager {
         return Optional.empty();
     }
 
-    // Gets the town color from a town if:
-    // config set to use town colors
+    // Gets the nation stroke color from a town if:
+    // config set to use nation colors for the stroke and town has a valid nation map border color.
     @NotNull
-    private Optional<Color> getTownColor(Town town) {
-        if (plugin.config().useTownFillColor() || plugin.config().useTownStrokeColor()) {
+    private Optional<Color> getNationStrokeColor(Town town) {
+        if (plugin.config().useNationStrokeColor()) {
+            String hex = town.getNationMapBorderColorHexCode();
+            return hex == null ? Optional.empty() : convertTownHexCodeToColor(hex, town);
+        }
+
+        return Optional.empty();
+    }
+
+    // Gets the town fill color from a town if:
+    // config set to use town colors for the fill and town has a valid town map color.
+    @NotNull
+    private Optional<Color> getTownFillColor(Town town) {
+        if (plugin.config().useTownFillColor()) {
             String hex = town.getMapColorHexCode();
+            return hex == null ? Optional.empty() : convertTownHexCodeToColor(hex, town);
+        }
+
+        return Optional.empty();
+    }
+
+    // Gets the town stroke color from a town if:
+    // config set to use town colors for the stroke and town has a valid town map border color.
+    @NotNull
+    private Optional<Color> getTownStrokeColor(Town town) {
+        if (plugin.config().useTownStrokeColor()) {
+            String hex = town.getMapBorderColorHexCode();
             return hex == null ? Optional.empty() : convertTownHexCodeToColor(hex, town);
         }
 
